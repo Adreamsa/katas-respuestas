@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Kata 3 - AgendaDeSala" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="kata3_agenda.MainAgenda" />
+    <module name="katas" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
