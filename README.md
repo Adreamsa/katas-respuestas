@@ -18,6 +18,16 @@ Material de un taller de programación orientada a objetos para estudiantes prin
 | 2 | `Cobrador` de estacionamiento | Composición e interfaces | [`02-kata-cobrador.md`](02-kata-cobrador.md) |
 | 3 | `AgendaDeSala` | Invariantes sobre un conjunto, complejidad | [`03-kata-agenda.md`](03-kata-agenda.md) |
 
+Hay una cuarta, que es una **alternativa** a la kata 2, no una kata más:
+
+| # | Kata | Cuándo usarla | Enunciado |
+|---|---|---|---|
+| 2B | `Notificador` | Sesión de 2 horas: la kata 2 en 25 min guiados en vivo | [`02b-kata-notificador.md`](02b-kata-notificador.md) |
+
+La 2B enseña lo mismo que la 2 —composición e interfaces— con un solo `interface` en vez de dos, y sin
+la aritmética de horas iniciadas ni el redondeo de centavos. Si tienes los 75 minutos completos, usa la 2:
+es más rica. Si tienes 25, usa la 2B.
+
 Antes de cualquiera: [`00-reglas-del-curso.md`](00-reglas-del-curso.md). La rúbrica está en [`04-rubrica.md`](04-rubrica.md).
 
 **La idea que atraviesa las tres:** encapsular no es poner `private` y generar getters y setters. Es que no exista ninguna secuencia de llamadas que deje al objeto en un estado imposible.
@@ -40,12 +50,15 @@ Necesitas un JDK 21 o más nuevo. Desde la raíz del proyecto:
 ```powershell
 .\run.ps1              # compila y corre las tres
 .\run.ps1 2            # solo la kata 2
+.\run.ps1 2b           # la alternativa express de la kata 2
 .\run.ps1 -Detalle     # imprime las 177 aserciones, no solo el resumen
 ```
 
-En Git Bash, macOS o Linux: `./run.sh`, `./run.sh 2`, `./run.sh -d`.
+En Git Bash, macOS o Linux: `./run.sh`, `./run.sh 2`, `./run.sh 2b`, `./run.sh -d`.
 
-Devuelve código de salida 1 si algo falla, así que sirve para CI. También puedes abrir el proyecto en IntelliJ y usar las tres configuraciones de ejecución que ya vienen listas, o compilar a mano:
+La 2B no entra en `.\run.ps1` sin argumento a propósito: es una alternativa a la kata 2, no una cuarta kata.
+
+Devuelve código de salida 1 si algo falla, así que sirve para CI. También puedes abrir el proyecto en IntelliJ y usar las configuraciones de ejecución que ya vienen listas, o compilar a mano:
 
 ```
 javac -d out/production/katas $(find src -name '*.java')
@@ -61,6 +74,12 @@ java -cp out/production/katas kata1_tarjeta.MainTarjeta
 | 3 — `AgendaDeSala` | 85 | ✅ |
 | | **177** | |
 
+Y la alternativa, que se corre aparte:
+
+| Kata | Aserciones | |
+|---|---|---|
+| 2B — `Notificador` | 53 | ✅ |
+
 ## Qué hay en `src/`
 
 Cada kata es un paquete con su código, sus pruebas y sus documentos de razonamiento:
@@ -69,6 +88,7 @@ Cada kata es un paquete con su código, sus pruebas y sus documentos de razonami
 src/kata1_tarjeta/    DISENO.md    TarjetaPrepago.java    MainTarjeta.java    REVISION.md
 src/kata2_cobrador/   DISENO.md    9 clases e interfaces  MainCobrador.java   REVISION.md
 src/kata3_agenda/     ANALISIS.md  Reserva, AgendaDeSala  MainAgenda.java     REVISION.md
+src/kata2b_notificador/            Canal + 3 canales      MainNotificador.java
 ```
 
 Los documentos son la mitad del ejercicio, no un anexo:

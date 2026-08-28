@@ -5,6 +5,7 @@
 #
 #     ./run.sh              # compila y corre las tres
 #     ./run.sh 2            # solo la kata 2
+#     ./run.sh 2b           # la version express de la kata 2 (Notificador)
 #     ./run.sh -d           # muestra todas las lineas de prueba
 #
 set -u
@@ -18,8 +19,8 @@ KATA="todas"
 for arg in "$@"; do
     case "$arg" in
         -d|--detalle) DETALLE=1 ;;
-        1|2|3)        KATA="$arg" ;;
-        *) echo "Uso: ./run.sh [1|2|3] [-d]"; exit 1 ;;
+        1|2|2b|3)     KATA="$arg" ;;
+        *) echo "Uso: ./run.sh [1|2|2b|3] [-d]"; exit 1 ;;
     esac
 done
 
@@ -96,6 +97,7 @@ TOTAL_FALLA=0
 case "$KATA" in
     1)     correr_kata "Kata 1 - TarjetaPrepago" "kata1_tarjeta.MainTarjeta" ;;
     2)     correr_kata "Kata 2 - Cobrador"       "kata2_cobrador.MainCobrador" ;;
+    2b)    correr_kata "Kata 2B - Notificador"   "kata2b_notificador.MainNotificador" ;;
     3)     correr_kata "Kata 3 - AgendaDeSala"   "kata3_agenda.MainAgenda" ;;
     todas)
         correr_kata "Kata 1 - TarjetaPrepago" "kata1_tarjeta.MainTarjeta"

@@ -3,13 +3,14 @@
 
         .\run.ps1              # compila y corre las tres
         .\run.ps1 2            # solo la kata 2
+        .\run.ps1 2b           # la version express de la kata 2 (Notificador)
         .\run.ps1 -Detalle     # muestra todas las lineas de prueba, no solo el resumen
 
     Compila a out\production\katas, que es la misma carpeta que usa IntelliJ,
     para que las dos formas de ejecutar no se estorben.
 #>
 param(
-    [ValidateSet('1', '2', '3', 'todas')]
+    [ValidateSet('1', '2', '2b', '3', 'todas')]
     [string] $Kata = 'todas',
 
     [switch] $Detalle
@@ -27,6 +28,12 @@ $katas = @(
     [pscustomobject]@{ Num = '3'; Nombre = 'Kata 3 - AgendaDeSala';   Main = 'kata3_agenda.MainAgenda'     }
 )
 
+# La 2b es la version express de la kata 2. No entra en 'todas' a proposito:
+# es una alternativa a la kata 2, no una cuarta kata. Se pide por nombre.
+$extras = @(
+    [pscustomobject]@{ Num = '2b'; Nombre = 'Kata 2B - Notificador'; Main = 'kata2b_notificador.MainNotificador' }
+)
+
 # ---------------------------------------------------------------- comprobaciones
 
 if (-not (Get-Command javac -ErrorAction SilentlyContinue)) {
@@ -40,7 +47,7 @@ if (-not (Test-Path $src)) {
     exit 1
 }
 
-$seleccionadas = if ($Kata -eq 'todas') { $katas } else { $katas | Where-Object Num -eq $Kata }
+$seleccionadas = if ($Kata -eq 'todas') { $katas } else { ($katas + $extras) | Where-Object Num -eq $Kata }
 
 # ---------------------------------------------------------------- compilar
 

@@ -49,6 +49,22 @@ java -cp out/production/katas kata3_agenda.MainAgenda
 | 2 — `Cobrador` | 34 | `TODAS LAS PRUEBAS PASARON` |
 | 3 — `AgendaDeSala` | 85 | `TODAS LAS PRUEBAS PASARON` |
 | | **177** | |
+| 2B — `Notificador` (alternativa a la 2, se corre aparte) | 53 | `TODAS LAS PRUEBAS PASARON` |
+
+### La Kata 2B, para sesiones de dos horas
+
+`kata2b_notificador/` es una **alternativa** a la Kata 2, no una cuarta kata. Existe por una razón de reloj: la Kata 2 pide 75 minutos y hay sesiones de dos horas donde solo caben 25 para la kata guiada en vivo.
+
+Enseña lo mismo —composición e interfaces— con la mitad de piezas: **un solo `interface`** (`Canal`) en vez de dos, sin la aritmética de horas iniciadas ni el redondeo de centavos. Y cambia la forma de la composición: el `Cobrador` es un *pipeline* (cada ajuste transforma el monto y se lo pasa al siguiente), el `Notificador` es un *fan-out* (todos los canales reciben lo mismo).
+
+Ese cambio trae su propio caso límite, que es el mejor de la kata corta: **si un canal rechaza, ¿los demás siguen recibiendo?** Cortar al primer fallo hace que el resultado dependa del orden del arreglo, y ese orden no significa nada para nadie.
+
+Dos detalles del diseño que vale la pena señalar en clase:
+
+- **`CanalMemoria` guarda los mensajes en vez de imprimirlos.** Un `CanalConsola` con `System.out.println` no se puede probar: para saber si funcionó habría que leer la pantalla. Es el instrumento de medición de la kata y por eso se entrega ya escrito, con su copia defensiva en `getEnviados()`.
+- **`notificar` devuelve `int`, no `boolean`,** y eso parece romper la regla 1 del curso. No la rompe: la regla aplica a operaciones de todo-o-nada. Con tres canales de los que dos aceptaron, un `boolean` tendría que mentir. Es buena pregunta para el pizarrón.
+
+El guion minuto a minuto está en [`02b-kata-notificador.md`](../02b-kata-notificador.md). No tiene `DISENO.md` ni `REVISION.md`: al ser guiada en vivo, el razonamiento se hace en voz alta y las decisiones quedan como comentarios en el código.
 
 ### Sobre los paquetes y la `Prueba` repetida
 
